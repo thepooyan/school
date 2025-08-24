@@ -11,7 +11,6 @@ export function LoginForm() {
   const [password, setPassword] = createSignal("")
   const [otp, setOtp] = createSignal("")
   const [isOtpSent, setIsOtpSent] = createSignal(false)
-  const [activeTab, setActiveTab] = createSignal("password")
 
   const handleSendOtp = async () => {
     if (!phoneNumber()) return
@@ -56,7 +55,7 @@ export function LoginForm() {
         </div>
 
         {/* Authentication Method Tabs */}
-        <Tabs value={activeTab()} onchange={setActiveTab} class="w-full">
+        <Tabs class="w-full">
           <TabsList class="grid w-full grid-cols-2">
             <TabsTrigger value="password" class="flex items-center gap-2">
               <Lock class="h-4 w-4" />
