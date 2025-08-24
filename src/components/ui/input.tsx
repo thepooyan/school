@@ -2,7 +2,10 @@ import clsx from "clsx";
 import { Accessor, JSX, Setter } from "solid-js";
 
 interface props {
-  bind?: [Accessor<any>, Setter<any>]
+  bind?: [Accessor<any>, Setter<any>],
+  validate?: string
+  noErrorEmit?: boolean
+  errorClass?: string
 }
 const Input = ( props :JSX.InputHTMLAttributes<HTMLInputElement> & props) => {
 
@@ -15,6 +18,9 @@ const Input = ( props :JSX.InputHTMLAttributes<HTMLInputElement> & props) => {
     }
   }
 
+  const errorClass = props.errorClass ? {'data-errorclass': props.errorClass} : {}
+  const dataValidate = props.validate ? {'data-validate': props.validate} : {}
+
   return (
     <input
       {...props}
@@ -23,6 +29,8 @@ const Input = ( props :JSX.InputHTMLAttributes<HTMLInputElement> & props) => {
         props.class,
       )}
       {...setBind()}
+      {...errorClass}
+      {...dataValidate}
     />
   );
 };
