@@ -5,8 +5,9 @@ import { Accessor, JSX, onMount, Setter } from "solid-js";
 interface props {
   bind?: [Accessor<any>, Setter<any>],
   validate?: string
-  noErrorEmit?: boolean
   errorClass?: string
+  noErrorEmit?: boolean
+  validationEvent?: "blur" | "keyup"
 }
 const Input = ( props :JSX.InputHTMLAttributes<HTMLInputElement> & props) => {
 
@@ -24,7 +25,7 @@ const Input = ( props :JSX.InputHTMLAttributes<HTMLInputElement> & props) => {
   let ref!:HTMLInputElement
 
   props.validate && onMount(() => {
-    setValidationEvent(ref, "keyup")
+    setValidationEvent(ref, props.validationEvent || "keyup")
   })
 
   return (

@@ -93,6 +93,12 @@ const Rules: ValidationRules = {
     negateErrorMessage: "این فیلد نیازی به داشتن دقیقا $ کاراکتر ندارد",
     priority: 4,
   },
+  "startsWith": {
+    validator: (value, $) => $ ? value.startsWith($) : false,
+    errorMessage: "این فیلد باید با $ شروع شود",
+    negateErrorMessage: "این فیلد نیازی به داشتن دقیقا $ کاراکتر ندارد",
+    priority: 4,
+  },
   "minLength": {
     validator: (value, $) => $ ? value.length >= parseInt($) : false,
     errorMessage: "این فیلد باید حداقل $ کاراکتر باشد",

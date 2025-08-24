@@ -5,6 +5,7 @@ import { createSignal } from "solid-js"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import Input from "./ui/input"
+import { passwordValidate, validationStrings } from "@/lib/validation/Abbr"
 
 export function LoginForm() {
   const [phoneNumber, setPhoneNumber] = createSignal("")
@@ -47,7 +48,7 @@ export function LoginForm() {
               type="tel"
               placeholder="0912000000"
               bind={[phoneNumber, setPhoneNumber]}
-              validate="length-11"
+              validate="length-11 number startsWith-[09] required"
               class="pr-10 text-right"
               dir="ltr"
             />
@@ -79,7 +80,7 @@ export function LoginForm() {
                     type="password"
                     placeholder="رمز عبور خود را وارد کنید"
                     bind={[password, setPassword]}
-                    validate="minLength-8"
+                    validate={validationStrings.password}
                     class="pr-10"
                   />
                 </div>
@@ -109,8 +110,9 @@ export function LoginForm() {
                       id="otp"
                       type="text"
                       placeholder="کد ۶ رقمی را وارد کنید"
-                      value={otp()}
-                      onkeyup={(e) => setOtp(e.currentTarget.value)}
+                      bind={[otp, setOtp]}
+                      validate="length-6 required"
+                      validationEvent="blur"
                       class="pr-10 text-center"
                       maxLength={6}
                       dir="ltr"
