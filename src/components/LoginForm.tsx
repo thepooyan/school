@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import Input from "@/components/ui/input"
 import { validationStrings } from "@/lib/validation/Abbr"
+import Spinner from "./ui/spinner"
 
 export function LoginForm() {
   const [phoneNumber, setPhoneNumber] = createSignal("")
@@ -17,9 +18,14 @@ export function LoginForm() {
   const [isPhoneValid, setisPhoneValid] = createSignal(false)
   const [isOtpValid, setOtpValid] = createSignal(false)
 
+  const [waiting, setWaiting] = createSignal(false)
+
   const handleSendOtp = async () => {
     if (!phoneNumber()) return
     // Simulate OTP sending
+    setWaiting(true)
+    await new Promise(res => setTimeout(res, 5000))
+    setWaiting(false)
     setIsOtpSent(true)
     console.log("OTP sent to:", phoneNumber())
   }
@@ -91,7 +97,7 @@ export function LoginForm() {
                   />
                 </div>
               </div>
-              <Button type="submit" class="w-full" disabled={!isPhoneValid() || !isPasswordValid()}>
+              <Button type="submit" class="w-full" disabled={!isPhoneValid() || !isPasswordValid()} isWaiting={waiting}>
                 ورود با رمز عبور
               </Button>
             </form>
@@ -102,7 +108,7 @@ export function LoginForm() {
             {!isOtpSent() ? (
               <div class="space-y-4">
                 <p class="text-sm text-muted-foreground">بعد از وارد کردن شماره خود، دکمه پایین را بزنید</p>
-                <Button onClick={handleSendOtp} class="w-full" disabled={!isPhoneValid()}>
+                <Button onClick={handleSendOtp} class="w-full" disabled={!isPhoneValid()} isWaiting={waiting}>
                   ارسال کد تایید
                 </Button>
               </div>
@@ -128,7 +134,7 @@ export function LoginForm() {
                   <p class="text-xs text-muted-foreground">کد به {phoneNumber()} ارسال شد</p>
                 </div>
                 <div class="flex gap-2">
-                  <Button type="submit" class="flex-1" disabled={!isOtpValid()}>
+                  <Button type="submit" class="flex-1" disabled={!isOtpValid()} isWaiting={waiting} >
                     تایید و ورود
                   </Button>
                   <Button type="button" variant="outline" onClick={() => setIsOtpSent(false)}>
