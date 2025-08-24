@@ -46,8 +46,7 @@ export function LoginForm() {
               id="phone"
               type="tel"
               placeholder="+98902778845"
-              value={phoneNumber()}
-              onkeyup={(e) => setPhoneNumber(e.currentTarget.value)}
+              bind={[phoneNumber, setPhoneNumber]}
               class="pr-10 text-right"
               dir="ltr"
             />
