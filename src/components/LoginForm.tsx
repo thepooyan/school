@@ -4,8 +4,8 @@ import { Phone, Lock, MessageSquare } from "lucide-solid"
 import { createSignal } from "solid-js"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
-import Input from "./ui/input"
-import { passwordValidate, validationStrings } from "@/lib/validation/Abbr"
+import Input from "@/components/ui/input"
+import { validationStrings } from "@/lib/validation/Abbr"
 
 export function LoginForm() {
   const [phoneNumber, setPhoneNumber] = createSignal("")
