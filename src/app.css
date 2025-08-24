@@ -2,3 +2,7 @@
 @config "../tailwind.config.ts";
 @import "./styles/chadcn.css";
 @import "./styles/font-vazir.css";
+
+body {
+  @apply bg-zinc-300;
+}
