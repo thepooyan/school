@@ -8,7 +8,7 @@ interface props {
   errorClass?: string
   noErrorEmit?: boolean
   validationEvent?: "blur" | "keyup"
-  onValidationChange?: (isValid: boolean) => void
+  onValidChange?: (isValid: boolean) => void
 }
 const Input = ( props :JSX.InputHTMLAttributes<HTMLInputElement> & props) => {
 
@@ -27,8 +27,8 @@ const Input = ( props :JSX.InputHTMLAttributes<HTMLInputElement> & props) => {
 
   props.validate && onMount(() => {
     setValidationEvent(innerRef, {event: props.validationEvent || "keyup", onValidationChange: (isValid) => {
-      if (props.onValidationChange)
-        props.onValidationChange(isValid)
+      if (props.onValidChange)
+        props.onValidChange(isValid)
     }})
   })
 

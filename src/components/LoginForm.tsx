@@ -52,7 +52,7 @@ export function LoginForm() {
               type="tel"
               placeholder="0912000000"
               bind={[phoneNumber, setPhoneNumber]}
-              onValidationChange={setisPhoneValid}
+              onValidChange={setisPhoneValid}
               validate="length-11 number startsWith-[09] required"
               class="pr-10 text-right"
               dir="ltr"
@@ -86,7 +86,7 @@ export function LoginForm() {
                     placeholder="رمز عبور خود را وارد کنید"
                     bind={[password, setPassword]}
                     validate={validationStrings.password}
-                    onValidationChange={setIsPasswordValid}
+                    onValidChange={setIsPasswordValid}
                     class="pr-10"
                   />
                 </div>
@@ -117,7 +117,7 @@ export function LoginForm() {
                       type="text"
                       placeholder="کد ۶ رقمی را وارد کنید"
                       bind={[otp, setOtp]}
-                      onValidationChange={setOtpValid}
+                      onValidChange={setOtpValid}
                       validate="length-6 required"
                       class="pr-10 text-center"
                       noErrorEmit
