@@ -10,7 +10,7 @@ export function setValidationEvents(section?: Element, event?: events) {
     selectTargetElements(),
   ) as NodeListOf<supportedTypes>;
   items.forEach((i) => {
-    setValidationEvent(i, event);
+    setValidationEvent(i, {event: event});
   });
 }
 
@@ -33,15 +33,20 @@ function selectTargetElements() {
   return selection.substring(0, selection.length - 1);
 }
 
-export function setValidationEvent(item: supportedTypes, event: events = "blur") {
+type validationChangeFunction = (isValid: boolean) => void
+interface props {
+  event?: events,
+  onValidationChange?: validationChangeFunction
+}
+export function setValidationEvent(item: supportedTypes, {event = "blur", onValidationChange}:props) {
   //make sure event is never set twice 
   item.addEventListener(event , () => {
-    validateItem(item);
+    validateItem(item, onValidationChange);
   });
 }
 
 type errorDescription = {msg: string, proirity: number}
-function validateItem(item: supportedTypes): boolean {
+function validateItem(item: supportedTypes, onValidationChange?: validationChangeFunction): boolean {
   let success = true;
   let errors: errorDescription[] = [];
   let validations = findValidations(item);
@@ -54,6 +59,7 @@ function validateItem(item: supportedTypes): boolean {
     };
   }
   reflectValidation(item, errors);
+  onValidationChange && onValidationChange(success)
   return success;
 }
 

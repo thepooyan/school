@@ -12,6 +12,7 @@ export function LoginForm() {
   const [password, setPassword] = createSignal("")
   const [otp, setOtp] = createSignal("")
   const [isOtpSent, setIsOtpSent] = createSignal(false)
+  const [isPasswordValid, setIsPasswordValid] = createSignal(false)
 
   const handleSendOtp = async () => {
     if (!phoneNumber()) return
@@ -81,11 +82,12 @@ export function LoginForm() {
                     placeholder="رمز عبور خود را وارد کنید"
                     bind={[password, setPassword]}
                     validate={validationStrings.password}
+                    onValidationChange={setIsPasswordValid}
                     class="pr-10"
                   />
                 </div>
               </div>
-              <Button type="submit" class="w-full" disabled={!phoneNumber() || !password()}>
+              <Button type="submit" class="w-full" disabled={!phoneNumber() || !isPasswordValid()}>
                 ورود با رمز عبور
               </Button>
             </form>

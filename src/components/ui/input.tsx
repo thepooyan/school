@@ -8,6 +8,7 @@ interface props {
   errorClass?: string
   noErrorEmit?: boolean
   validationEvent?: "blur" | "keyup"
+  onValidationChange?: (isValid: boolean) => void
 }
 const Input = ( props :JSX.InputHTMLAttributes<HTMLInputElement> & props) => {
 
@@ -22,16 +23,20 @@ const Input = ( props :JSX.InputHTMLAttributes<HTMLInputElement> & props) => {
 
   const errorClass = props.errorClass ? {'data-errorclass': props.errorClass} : {}
   const dataValidate = props.validate ? {'data-validate': props.validate} : {}
-  let ref!:HTMLInputElement
+  let innerRef!:HTMLInputElement
 
   props.validate && onMount(() => {
-    setValidationEvent(ref, props.validationEvent || "keyup")
+    setValidationEvent(innerRef, {event: props.validationEvent || "keyup", onValidationChange: (isValid) => {
+      if (props.onValidationChange)
+        props.onValidationChange(isValid)
+    }})
   })
+
 
   return (
     <>
       <input
-        ref={ref}
+        ref={(ref) => {innerRef = ref; props.ref = ref}}
         {...props}
         class={clsx(
           "p-2 w-full border-1 border-zinc-300 rounded-md bg-transparent min-h-10 placeholder-zinc-400 " +
