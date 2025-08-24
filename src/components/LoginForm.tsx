@@ -47,7 +47,7 @@ export function LoginForm() {
               type="tel"
               placeholder="+98902778845"
               value={phoneNumber()}
-              onChange={(e) => setPhoneNumber(e.target.value)}
+              onkeyup={(e) => setPhoneNumber(e.currentTarget.value)}
               class="pr-10 text-right"
               dir="ltr"
             />
@@ -79,7 +79,7 @@ export function LoginForm() {
                     type="password"
                     placeholder="رمز عبور خود را وارد کنید"
                     value={password()}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onkeyup={(e) => setPassword(e.currentTarget.value)}
                     class="pr-10"
                   />
                 </div>
@@ -110,7 +110,7 @@ export function LoginForm() {
                       type="text"
                       placeholder="کد ۶ رقمی را وارد کنید"
                       value={otp()}
-                      onChange={(e) => setOtp(e.target.value)}
+                      onkeyup={(e) => setOtp(e.currentTarget.value)}
                       class="pr-10 text-center"
                       maxLength={6}
                       dir="ltr"
