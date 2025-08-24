@@ -33,7 +33,7 @@ function selectTargetElements() {
   return selection.substring(0, selection.length - 1);
 }
 
-function setValidationEvent(item: supportedTypes, event: events = "blur") {
+export function setValidationEvent(item: supportedTypes, event: events = "blur") {
   //make sure event is never set twice 
   item.addEventListener(event , () => {
     validateItem(item);

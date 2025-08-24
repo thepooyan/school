@@ -1,5 +1,6 @@
+import { setValidationEvent } from "@/lib/validation/validator";
 import clsx from "clsx";
-import { Accessor, JSX, Setter } from "solid-js";
+import { Accessor, JSX, onMount, Setter } from "solid-js";
 
 interface props {
   bind?: [Accessor<any>, Setter<any>],
@@ -20,18 +21,27 @@ const Input = ( props :JSX.InputHTMLAttributes<HTMLInputElement> & props) => {
 
   const errorClass = props.errorClass ? {'data-errorclass': props.errorClass} : {}
   const dataValidate = props.validate ? {'data-validate': props.validate} : {}
+  let ref!:HTMLInputElement
+
+  props.validate && onMount(() => {
+    setValidationEvent(ref, "keyup")
+  })
 
   return (
-    <input
-      {...props}
-      class={clsx(
-        "p-2 w-full border-1 border-zinc-300 rounded-md bg-transparent min-h-10 placeholder-zinc-400 " +
-        props.class,
-      )}
-      {...setBind()}
-      {...errorClass}
-      {...dataValidate}
-    />
+    <>
+      <input
+        ref={ref}
+        {...props}
+        class={clsx(
+          "p-2 w-full border-1 border-zinc-300 rounded-md bg-transparent min-h-10 placeholder-zinc-400 " +
+          props.class,
+        )}
+        {...setBind()}
+        {...errorClass}
+        {...dataValidate}
+      />
+      {props.validate && !props.noErrorEmit && <div class="validation-error text-red-500 text-sm pr-2 mt-1"></div>}
+    </>
   );
 };
 

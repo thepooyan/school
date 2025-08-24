@@ -45,8 +45,9 @@ export function LoginForm() {
             <Input
               id="phone"
               type="tel"
-              placeholder="+98902778845"
+              placeholder="0912000000"
               bind={[phoneNumber, setPhoneNumber]}
+              validate="length-11"
               class="pr-10 text-right"
               dir="ltr"
             />
@@ -54,7 +55,7 @@ export function LoginForm() {
         </div>
 
         {/* Authentication Method Tabs */}
-        <Tabs class="w-full">
+        <Tabs class="w-full" defaultValue="password">
           <TabsList class="grid w-full grid-cols-2">
             <TabsTrigger value="password" class="flex items-center gap-2">
               <Lock class="h-4 w-4" />
@@ -77,8 +78,8 @@ export function LoginForm() {
                     id="password"
                     type="password"
                     placeholder="رمز عبور خود را وارد کنید"
-                    value={password()}
-                    onkeyup={(e) => setPassword(e.currentTarget.value)}
+                    bind={[password, setPassword]}
+                    validate="minLength-8"
                     class="pr-10"
                   />
                 </div>
