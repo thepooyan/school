@@ -10,10 +10,12 @@
     "@solidjs/meta": "^0.29.4",
     "@solidjs/router": "^0.15.0",
     "@solidjs/start": "^1.1.0",
+    "@tailwindcss/vite": "^4.1.12",
     "@trpc/client": "^10.45.2",
     "@trpc/server": "^10.45.2",
     "@typeschema/valibot": "^0.13.4",
     "solid-js": "^1.9.5",
+    "tailwindcss": "^4.1.12",
     "valibot": "^0.29.0",
     "vinxi": "^0.5.7",
     "zod": "^4.0.17"
