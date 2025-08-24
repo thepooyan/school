@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
 import Input from "@/components/ui/input"
 import { validationStrings } from "@/lib/validation/Abbr"
-import Spinner from "./ui/spinner"
 
 export function LoginForm() {
   const [phoneNumber, setPhoneNumber] = createSignal("")
@@ -33,12 +32,18 @@ export function LoginForm() {
   const handlePasswordLogin = async (e: any) => {
     e.preventDefault()
     if (!phoneNumber() || !password()) return
+    setWaiting(true)
+    await new Promise(res => setTimeout(res, 5000))
+    setWaiting(false)
     console.log("Password login:", { phoneNumber: phoneNumber(), password: password() })
   }
 
   const handleOtpLogin = async (e: any) => {
     e.preventDefault()
     if (!phoneNumber() || !otp()) return
+    setWaiting(true)
+    await new Promise(res => setTimeout(res, 5000))
+    setWaiting(false)
     console.log("OTP login:", { phoneNumber: phoneNumber(), otp: otp() })
   }
 
