@@ -12,7 +12,10 @@ export function LoginForm() {
   const [password, setPassword] = createSignal("")
   const [otp, setOtp] = createSignal("")
   const [isOtpSent, setIsOtpSent] = createSignal(false)
+
   const [isPasswordValid, setIsPasswordValid] = createSignal(false)
+  const [isPhoneValid, setisPhoneValid] = createSignal(false)
+  const [isOtpValid, setOtpValid] = createSignal(false)
 
   const handleSendOtp = async () => {
     if (!phoneNumber()) return
@@ -49,6 +52,7 @@ export function LoginForm() {
               type="tel"
               placeholder="0912000000"
               bind={[phoneNumber, setPhoneNumber]}
+              onValidationChange={setisPhoneValid}
               validate="length-11 number startsWith-[09] required"
               class="pr-10 text-right"
               dir="ltr"
@@ -87,7 +91,7 @@ export function LoginForm() {
                   />
                 </div>
               </div>
-              <Button type="submit" class="w-full" disabled={!phoneNumber() || !isPasswordValid()}>
+              <Button type="submit" class="w-full" disabled={!isPhoneValid() || !isPasswordValid()}>
                 ورود با رمز عبور
               </Button>
             </form>
@@ -97,8 +101,8 @@ export function LoginForm() {
           <TabsContent value="otp" class="space-y-4">
             {!isOtpSent() ? (
               <div class="space-y-4">
-                <p class="text-sm text-muted-foreground">کد تایید برای شما ارسال خواهد شد</p>
-                <Button onClick={handleSendOtp} class="w-full" disabled={!phoneNumber()}>
+                <p class="text-sm text-muted-foreground">بعد از وارد کردن شماره خود، دکمه پایین را بزنید</p>
+                <Button onClick={handleSendOtp} class="w-full" disabled={!isPhoneValid()}>
                   ارسال کد تایید
                 </Button>
               </div>
@@ -113,9 +117,10 @@ export function LoginForm() {
                       type="text"
                       placeholder="کد ۶ رقمی را وارد کنید"
                       bind={[otp, setOtp]}
+                      onValidationChange={setOtpValid}
                       validate="length-6 required"
-                      validationEvent="blur"
                       class="pr-10 text-center"
+                      noErrorEmit
                       maxLength={6}
                       dir="ltr"
                     />
@@ -123,7 +128,7 @@ export function LoginForm() {
                   <p class="text-xs text-muted-foreground">کد به {phoneNumber()} ارسال شد</p>
                 </div>
                 <div class="flex gap-2">
-                  <Button type="submit" class="flex-1" disabled={!otp() || otp().length !== 6}>
+                  <Button type="submit" class="flex-1" disabled={!isOtpValid()}>
                     تایید و ورود
                   </Button>
                   <Button type="button" variant="outline" onClick={() => setIsOtpSent(false)}>
